@@ -1,18 +1,8 @@
-import * as fs from 'node:fs';
+import { getSingleLineStringArray } from "../../Helpers/fileReader";
 
 interface Pair {
     n: number;
     c: number;
-}
-
-const getData = (fileName: string): string[] => {
-  let data: string[] = [];
-
-  fs.readFileSync(`${fileName}.txt`, 'utf-8').split('\n').map((line: string) => {
-    data.push(line.replace("\r", ""));
-  });
-
-  return data;
 }
 
 const groupInput = (list: string[]) : Pair[] => {
@@ -33,12 +23,12 @@ const groupInput = (list: string[]) : Pair[] => {
 }
 
 const partOne = () => {
-    const pairs = groupInput(getData('input'));
+    const pairs = groupInput(getSingleLineStringArray('input.txt'));
     console.log(pairs[0].n*pairs[1].n*pairs[2].n);
 }
 
 const partTwo = () => {
-    const pairs = groupInput(getData('input'));
+    const pairs = groupInput(getSingleLineStringArray('input.txt'));
     const length = pairs.length;
     console.log(pairs[length - 1].n*pairs[length - 2].n*pairs[length - 3].n);
 }
